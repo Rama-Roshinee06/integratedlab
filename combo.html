@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rama Roshinee's Learning Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf8f5;
+      --teal: #2a8c82;
+      --teal-light: #d6efed;
+      --amber: #c8611a;
+      --amber-light: #fdecd8;
+      --ink: #1e1e2e;
+      --muted: #6b6b80;
+      --white: #ffffff;
+      --border: #e8e4dc;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color:rgba(219, 255, 255, 0.541);
+      min-height: 100vh;
+      color: var(--ink);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, #c8c8d0 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 60px 28px 70px;
+    }
+
+    header {
+      margin-bottom: 60px;
+    }
+
+    .platform-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+      border-radius: 4px;
+      padding: 5px 14px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--amber);
+      border-radius: 2px;
+      margin: 28px 0;
+    }
+
+    .intro-text {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.75;
+      border-left: 3px solid var(--border);
+      padding-left: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 620px) {
+      .cards { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 38px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.09);
+    }
+
+    .card.landforms:hover { border-color: var(--teal); }
+    .card.math:hover { border-color: var(--amber); }
+
+    .card-visual {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card.landforms .card-visual { background: var(--teal-light); }
+    .card.math .card-visual { background: var(--amber-light); }
+
+    .card-visual svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .card-subject {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .card.landforms .card-subject { color: var(--teal); }
+    .card.math .card-subject { color: var(--amber); }
+
+    .card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      flex-grow: 1;
+    }
+
+    .btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn:hover { opacity: 0.88; transform: scale(1.02); }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+    .btn:hover svg { transform: translateX(3px); }
+
+    .card.landforms .btn { background: var(--teal); }
+    .card.math .btn { background: var(--amber); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: #aaa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    footer strong { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="platform-label">Learning Platform</div>
+      <h1 style="color:indigo">Welcome to <em><br>Rama Roshinee S V 's</em><br>Learning Platform for Autism Kids</h1>
+      <div class="divider"></div>
+      <p class="intro-text">
+        A calm, structured space where every child can learn at their own pace.
+        Choose a subject below to begin today's session — no pressure, just curiosity.
+      </p>
+    </header>
+
+    <div class="cards">
+
+      <a class="card landforms" href="https://23645lab1.vercel.app/" target="_blank" rel="noopener">
+        <div class="card-visual">
+          <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 27L13 10l5 8 4-6 9 15H3z" fill="#2a8c82" opacity="0.8"/>
+            <path d="M13 10l2.5 4L18 11l-2-3.5L13 10z" fill="#ffffff" opacity="0.7"/>
+            <rect x="1" y="26" width="32" height="2" rx="1" fill="#2a8c82" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="card-subject">Geography</div>
+        <h2>Learn Landforms</h2>
+        <p>Explore mountains, valleys, rivers, deserts, and islands through clear visuals and step-by-step activities built for focused learning.</p>
+        <span class="btn">
+          Start Exploring
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card math" href="https://fsflab2.vercel.app/" target="_blank" rel="noopener">
+        <div class="card-visual">
+          <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="10" height="10" rx="3" fill="#c8611a" opacity="0.7"/>
+            <rect x="20" y="4" width="10" height="10" rx="3" fill="#c8611a" opacity="0.4"/>
+            <rect x="4" y="20" width="10" height="10" rx="3" fill="#c8611a" opacity="0.4"/>
+            <rect x="20" y="20" width="10" height="10" rx="3" fill="#c8611a" opacity="0.7"/>
+            <path d="M22 25h6M25 22v6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7 9h6" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-subject">Mathematics</div>
+        <h2>Learn Math</h2>
+        <p>Master the analog clock by turning abstract time into a visual map of predictable sequences and sensory-rich math.</p>
+        <span class="btn">
+          Start Learning
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+
+    </div>
+
+    <footer>
+      <span>Rama Roshinee's Learning Platform &mdash; Designed for autism kids</span>
+      <strong>Pick a subject above to begin</strong>
+    </footer>
+
+  </div>
+</body>
+</html>
